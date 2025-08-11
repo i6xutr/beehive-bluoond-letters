@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- نافذة الاختيارات -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <p>اختر الفريق :</p>
+    <button onclick="selectTeam('green')"> الفريق الأخضر</button>
+    <button onclick="selectTeam('orange')"> الفريق البرتقالي</button>
+    <button onclick="selectTeam('none')"> لا أحد</button>
+  </div>
+</div>
+
+
+<div class="parent">
+         <div id="div66"></div>
+         <div id="div77"></div>
+     <div class="hexagon"><span class="cell-letter">w</span></div>
+     <div class="hexagon1"><span class="cell-letter">d</span></div>
+     <div class="hexagon2"><span class="cell-letter">ر</span></div>
+     <div class="hexagon3"><span class="cell-letter">د</span></div>
+     <div class="hexagon4"><span class="cell-letter">ب</span></div>
+     <div class="hexagon5"><span class="cell-letter">ص</span></div>
+     <div class="hexagon6"><span class="cell-letter">sdأ</span></div>
+     <div class="hexagon7"><span class="cell-letter">س</span></div>
+     <div class="hexagon8"><span class="cell-letter">ي</span></div>
+     <div class="hexagon9"><span class="cell-letter">ت</span></div>
+     <div class="hexagon10"><span class="cell-letter">ط</span></div>
+     <div class="hexagon11"><span class="cell-letter">م</span></div>
+     <div class="hexagon12"><span class="cell-letter">هـ</span></div>
+     <div class="hexagon13"><span class="cell-letter">خ</span></div>
+     <div class="hexagon14"><span class="cell-letter">ف</span></div>
+     <div class="hexagon15"><span class="cell-letter">و</span></div>
+     <div class="hexagon16"><span class="cell-letter">ن</span></div>
+     <div class="hexagon17"><span class="cell-letter">ك</span></div>
+     <div class="hexagon18"><span class="cell-letter">ث</span></div>
+     <div class="hexagon19"><span class="cell-letter">ز</span></div>
+     <div class="hexagon20"><span class="cell-letter">ح</span></div>
+     <div class="hexagon21"><span class="cell-letter">غ</span></div>
+     <div class="hexagon22"><span class="cell-letter">ش</span></div>
+     <div class="hexagon23"><span class="cell-letter">خ</span></div>
+     <div class="hexagon24"><span class="cell-letter">ق</span></div>
+         <div class="bener"></div>
+</div>
+
+
+ <script>
+let selectedHex = null; // لتحديد الشكل المضغوط
+
+// نحصل على جميع العناصر التي تبدأ بـ class="hexagon"
+const hexagons = document.querySelectorAll("[class^='hexagon']");
+
+hexagons.forEach(hex => {
+  hex.addEventListener("click", () => {
+    selectedHex = hex; // نخزن الشكل المحدد
+    document.getElementById("modal").style.display = "flex";
+  });
+});
+
+function selectTeam(team) {
+  if (!selectedHex) return;
+
+  if (team === 'green') {
+    selectedHex.style.backgroundColor = '#85904d';
+  } else if (team === 'orange') {
+    selectedHex.style.backgroundColor = '#ed7d31';
+  } else if (team === 'none') {
+    document.getElementById("modal").style.display = "none";
+    selectedHex = null;
+    return;
+  }
+
+  // أخفِ حرف هذا السداسي فقط
+  const innerLetter = selectedHex.querySelector('.cell-letter');
+  if (innerLetter) innerLetter.style.visibility = 'hidden'; // أو display = 'none'
+
+  document.getElementById("modal").style.display = "none";
+  selectedHex = null;
+}
+
+
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Document</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- نافذة الاختيارات -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <p>اختر الفريق :</p>
+    <button onclick="selectTeam('green')">الفريق الأخضر</button>
+    <button onclick="selectTeam('orange')">الفريق البرتقالي</button>
+    <button onclick="selectTeam('none')">لا أحد</button>
+  </div>
+</div>
+
+<div class="parent">
+  <div id="div66"></div>
+  <div id="div77"></div>
+  <img class="img3" src="IMG_4141.png" alt="Logo">
+  <div id="results-panel"></div>
+  <div class="hexagon"><span class="cell-letter">ع</span></div>
+  <div class="hexagon1"><span class="cell-letter">ج</span></div>
+  <div class="hexagon2"><span class="cell-letter">ر</span></div>
+  <div class="hexagon3"><span class="cell-letter">د</span></div>
+  <div class="hexagon4"><span class="cell-letter">ب</span></div>
+  <div class="hexagon5"><span class="cell-letter">ص</span></div>
+  <div class="hexagon6"><span class="cell-letter">أ</span></div>
+  <div class="hexagon7"><span class="cell-letter">س</span></div>
+  <div class="hexagon8"><span class="cell-letter">ي</span></div>
+  <div class="hexagon9"><span class="cell-letter">ت</span></div>
+  <div class="hexagon10"><span class="cell-letter">ط</span></div>
+  <div class="hexagon11"><span class="cell-letter">م</span></div>
+  <div class="hexagon12"><span class="cell-letter">هـ</span></div>
+  <div class="hexagon13"><span class="cell-letter">خ</span></div>
+  <div class="hexagon14"><span class="cell-letter">ف</span></div>
+  <div class="hexagon15"><span class="cell-letter">و</span></div>
+  <div class="hexagon16"><span class="cell-letter">ن</span></div>
+  <div class="hexagon17"><span class="cell-letter">ك</span></div>
+  <div class="hexagon18"><span class="cell-letter">ث</span></div>
+  <div class="hexagon19"><span class="cell-letter">ز</span></div>
+  <div class="hexagon20"><span class="cell-letter">ح</span></div>
+  <div class="hexagon21"><span class="cell-letter">غ</span></div>
+  <div class="hexagon22"><span class="cell-letter">ش</span></div>
+  <div class="hexagon23"><span class="cell-letter">خ</span></div>
+  <div class="hexagon24"><span class="cell-letter">ق</span></div>
+
+  <div class="bener">
+    <div class="reast"><span>اعادة ترتيب الحروف</span></div>
+    <div class="reast1"><span> <a href="https://salla.sa/bluoond">رابط المتجر</a></span></div>
+    <div class="reast2"><span>النتائج</span></div>
+    <img class="img1" src="IMG_4138.png" alt="Logo">
+    <img class="img2" src="IMG_4138.png" alt="Logo">
+    
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // ===================== إعداد عام =====================
+  var selectedHex = null;
+  const GREEN  = '#85904d';
+  const ORANGE = '#ed7d31';
+
+  const hexagons = Array.from(document.querySelectorAll("[class^='hexagon']"));
+  const btnShuffle  = document.querySelector('.reast');   // اعادة ترتيب الحروف
+  const btnResults  = document.querySelector('.reast2');  // النتائج
+  const modal       = document.getElementById('modal');
+
+  // اصنع لوحة نتائج افتراضيًا إن لم توجد
+  function ensureResultsPanel() {
+    let panel = document.getElementById('results-panel');
+    if (!panel) {
+      panel = document.createElement('div');
+      panel.id = 'results-panel';
+      const host = document.querySelector('.bener') || document.body;
+      host.appendChild(panel);
+    }
+    return panel;
+  }
+
+  // ===================== اختيار الخلية وفتح المودال =====================
+  hexagons.forEach(hex => {
+    hex.addEventListener('click', () => {
+      selectedHex = hex;
+      if (modal) modal.style.display = 'flex';
+    });
+  });
+
+  // ===================== تلوين الخلية وحفظ الفريق =====================
+  window.selectTeam = function(team){
+    if (!selectedHex) return;
+
+    if (team === 'green') {
+      selectedHex.style.backgroundColor = GREEN;
+      selectedHex.dataset.team = 'G';
+    } else if (team === 'orange') {
+      selectedHex.style.backgroundColor = ORANGE;
+      selectedHex.dataset.team = 'O';
+    } else if (team === 'none') {
+      if (modal) modal.style.display = 'none';
+      selectedHex = null;
+      return;
+    }
+
+    // أخفِ حرف هذه الخلية فقط
+    const innerLetter = selectedHex.querySelector('.cell-letter');
+    if (innerLetter) innerLetter.style.visibility = 'hidden';
+
+    if (modal) modal.style.display = 'none';
+    selectedHex = null;
+  };
+
+  // ===================== إعادة ترتيب الحروف / مسح الألوان =====================
+  if (btnShuffle) {
+    btnShuffle.addEventListener('click', () => {
+      const cellLetters = Array.from(document.querySelectorAll("[class^='hexagon'] .cell-letter"));
+      const hexes = hexagons;
+      if (!hexes.length) return;
+
+      // 1) إظهار كل الحروف المخفية
+      cellLetters.forEach(el => {
+        el.style.visibility = '';
+        el.style.display = '';
+        el.classList.remove('hidden', 'invisible');
+      });
+
+      // 2) مسح أي ألوان وفِرَق مُسجّلة
+      hexes.forEach(h => {
+        h.style.backgroundColor = '';
+        h.removeAttribute('data-team');
+      });
+
+      // 3) خلط الحروف وتوزيعها
+      if (cellLetters.length) {
+        const letters = cellLetters.map(el => el.textContent || '');
+        for (let i = letters.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [letters[i], letters[j]] = [letters[j], letters[i]];
+        }
+        cellLetters.forEach((el, i) => { el.textContent = letters[i] ?? ''; });
+      }
+    });
+  }
+
+  // ===================== النتائج: حساب الفوز وعرضه =====================
+  let greenScore = 0;
+  let orangeScore = 0;
+  const countedStates = new Set();
+
+  // حالة العرض
+  const resultsState = {
+    greenScore: 0,
+    orangeScore: 0,
+    message: '',
+    greenWon: false,
+    orangeWon: false
+  };
+
+  // ريندر افتراضي — غيّره أو استبدله بـ setResultsRenderer
+  let renderResults = function(state) {
+    const panel = ensureResultsPanel();
+    panel.innerHTML = `
+      <div style="direction:rtl;font-family:'Rubik',sans-serif;background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 6px 18px rgba(0,0,0,.08);max-width:320px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:6px 0">
+          <span style="background:#e7edd6;color:#4b5f19;padding:6px 10px;border-radius:999px;font-size:14px">الأخضر</span>
+          <strong style="font-size:20px">${state.greenScore}</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:6px 0">
+          <span style="background:#ffe6d6;color:#8a3a00;padding:6px 10px;border-radius:999px;font-size:14px">البرتقالي</span>
+          <strong style="font-size:20px">${state.orangeScore}</strong>
+        </div>
+        <div style="margin-top:8px;font-size:14px;opacity:.85">${state.message}</div>
+      </div>
+    `;
+  };
+
+  // API لتبديل الريندرر بتصميمك
+  window.setResultsRenderer = function(fn){
+    if (typeof fn === 'function') {
+      renderResults = fn;
+      renderResults(resultsState);
+    }
+  };
+
+  if (btnResults) {
+    btnResults.addEventListener('click', () => {
+      if (!hexagons.length) return;
+
+      // جهّز عقد/نود لكل خلية
+      const nodes = hexagons.map((el, idx) => {
+        const r = el.getBoundingClientRect();
+        const cx = r.left + r.width/2;
+        const cy = r.top  + r.height/2;
+        const team = el.dataset.team || ''; // 'G' 'O' أو فارغ
+        return { el, idx, cx, cy, team };
+      });
+
+      // مفتاح الحالة (لمنع احتساب نفس الوضعية مرتين)
+      const ordering = nodes.slice().sort((a,b) => (a.cy - b.cy) || (a.cx - b.cx));
+      const boardKey = ordering.map(n => n.team || '_').join('');
+      const alreadyCounted = countedStates.has(boardKey);
+
+      // الجيرة (قائمة الجيران) حسب القرب
+      const maxNeighborDist = estimateNeighborDistance(nodes);
+      const adj = buildAdjacency(nodes, maxNeighborDist);
+
+      // حدود الشبكة
+      const topY = Math.min(...nodes.map(n => n.cy));
+      const botY = Math.max(...nodes.map(n => n.cy));
+      const leftX = Math.min(...nodes.map(n => n.cx));
+      const rightX = Math.max(...nodes.map(n => n.cx));
+      const epsY = (botY - topY) * 0.08; // سماحية
+      const epsX = (rightX - leftX) * 0.08;
+
+      const topBorder    = nodes.filter(n => n.cy <= topY + epsY).map(n => n.idx);
+      const bottomBorder = nodes.filter(n => n.cy >= botY - epsY).map(n => n.idx);
+      const leftBorder   = nodes.filter(n => n.cx <= leftX + epsX).map(n => n.idx);
+      const rightBorder  = nodes.filter(n => n.cx >= rightX - epsX).map(n => n.idx);
+
+      // فحص الاتصال
+      const greenWon  = hasPath(nodes, adj, topBorder, bottomBorder, 'G'); // أعلى ↔ أسفل
+      const orangeWon = hasPath(nodes, adj, leftBorder, rightBorder, 'O'); // يسار ↔ يمين
+
+      let message = '';
+      if (!alreadyCounted) {
+        if (greenWon && !orangeWon) {
+          greenScore++;
+          countedStates.add(boardKey);
+          message = 'الجولة لهذه الحالة: الفريق الأخضر ✅';
+        } else if (orangeWon && !greenWon) {
+          orangeScore++;
+          countedStates.add(boardKey);
+          message = 'الجولة لهذه الحالة: الفريق البرتقالي 🟧';
+        } else if (greenWon && orangeWon) {
+          countedStates.add(boardKey);
+          message = 'الحالتان متحققتان! تعادل تقني.';
+        } else {
+          message = 'لا فائز في الحالة الحالية.';
+        }
+      } else {
+        message = 'هذه الحالة تم احتسابها سابقًا. لم تتغير النقاط.';
+      }
+
+      // حدّث الحالة وارسم
+      resultsState.greenScore = greenScore;
+      resultsState.orangeScore = orangeScore;
+      resultsState.greenWon = greenWon;
+      resultsState.orangeWon = orangeWon;
+      resultsState.message = message;
+      renderResults(resultsState);
+    });
+  }
+
+  // ===================== دوال مساعدة للاتصال =====================
+  function estimateNeighborDistance(nodes){
+    const dists = [];
+    for (const a of nodes) {
+      const near = nodes
+        .filter(b => b !== a)
+        .map(b => distance(a, b))
+        .sort((x,y) => x - y)
+        .slice(0, 6); // أقرب 6 (شبكة سداسية)
+      if (near.length) dists.push(average(near));
+    }
+    const base = average(dists);
+    return base * 1.25; // هامش بسيط
+  }
+
+  function buildAdjacency(nodes, threshold){
+    const adj = new Map();
+    nodes.forEach(n => adj.set(n.idx, []));
+    for (let i = 0; i < nodes.length; i++){
+      for (let j = i+1; j < nodes.length; j++){
+        const d = distance(nodes[i], nodes[j]);
+        if (d <= threshold){
+          adj.get(nodes[i].idx).push(nodes[j].idx);
+          adj.get(nodes[j].idx).push(nodes[i].idx);
+        }
+      }
+    }
+    return adj;
+  }
+
+  function hasPath(nodes, adj, borderA, borderB, teamChar){
+    const teamSet = new Set(nodes.filter(n => n.team === teamChar).map(n => n.idx));
+    const start = borderA.filter(i => teamSet.has(i));
+    const target = new Set(borderB.filter(i => teamSet.has(i)));
+    if (!start.length || !target.size) return false;
+
+    const seen = new Set(start);
+    const q = [...start];
+
+    while (q.length){
+      const u = q.shift();
+      if (target.has(u)) return true;
+      for (const v of adj.get(u)){
+        if (!seen.has(v) && teamSet.has(v)){
+          seen.add(v);
+          q.push(v);
+        }
+      }
+    }
+    return false;
+  }
+
+  function distance(a,b){
+    const dx = a.cx - b.cx, dy = a.cy - b.cy;
+    return Math.hypot(dx, dy);
+  }
+  function average(arr){ return arr.reduce((s,x)=>s+x,0) / arr.length; }
+});
+</script>
+
+
+</body>
+</html>
